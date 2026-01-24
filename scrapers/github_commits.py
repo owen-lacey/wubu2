@@ -66,8 +66,8 @@ def get_contributions_for_date(token: str, username: str, target_date: date) -> 
 
 def scrape_date(target_date: date) -> int:
     """Scrape and store GitHub data for a specific date."""
-    token = os.environ["GITHUB_TOKEN"]
-    username = os.environ["GITHUB_USERNAME"]
+    token = os.environ["GH_PAT"]
+    username = os.environ["GH_USERNAME"]
 
     commits = get_contributions_for_date(token, username, target_date)
     upsert_metric(target_date, github_commits=commits)
@@ -76,8 +76,8 @@ def scrape_date(target_date: date) -> int:
 
 def backfill(days: int = 365) -> None:
     """Backfill historical data."""
-    token = os.environ["GITHUB_TOKEN"]
-    username = os.environ["GITHUB_USERNAME"]
+    token = os.environ["GH_PAT"]
+    username = os.environ["GH_USERNAME"]
     today = date.today()
 
     # GitHub GraphQL can fetch a year at once, so do it efficiently
