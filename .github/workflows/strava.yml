@@ -2,7 +2,7 @@ name: Strava Daily Scrape
 
 on:
   schedule:
-    - cron: '0 2 * * *'  # 2 AM UTC daily
+    - cron: '0 6 * * *'  # 6 AM UTC daily
   workflow_dispatch:  # Manual trigger
 
 jobs:
@@ -28,4 +28,4 @@ jobs:
           STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
           STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
           STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
-        run: python strava.py
+        run: python strava.py --backfill 3

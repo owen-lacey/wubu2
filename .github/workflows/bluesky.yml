@@ -2,7 +2,7 @@ name: Bluesky Daily Scrape
 
 on:
   schedule:
-    - cron: '0 5 * * *'  # 5 AM UTC daily
+    - cron: '0 12 * * *'  # 12 PM UTC daily
   workflow_dispatch:  # Manual trigger
 
 jobs:
@@ -27,4 +27,4 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           BLUESKY_IDENTIFIER: ${{ secrets.BLUESKY_IDENTIFIER }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
-        run: python bluesky.py
+        run: python bluesky.py --backfill 3
