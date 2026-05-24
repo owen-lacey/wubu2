@@ -5,7 +5,7 @@ import sys
 import time
 import requests
 from datetime import date, datetime, timedelta
-from db import upsert_metric
+from .db import upsert_metric
 
 
 def refresh_access_token() -> str:

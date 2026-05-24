@@ -5,7 +5,7 @@ import sys
 import time
 import requests
 from datetime import date, datetime, timedelta, timezone
-from db import upsert_metric
+from .db import upsert_metric
 
 
 def create_session(identifier: str, password: str) -> dict:

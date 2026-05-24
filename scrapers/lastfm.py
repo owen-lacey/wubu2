@@ -5,7 +5,7 @@ import sys
 import time
 import requests
 from datetime import date, datetime, timedelta
-from db import upsert_metric
+from .db import upsert_metric
 
 # Average track length assumption (in seconds)
 AVG_TRACK_LENGTH_SECONDS = 210  # 3.5 minutes

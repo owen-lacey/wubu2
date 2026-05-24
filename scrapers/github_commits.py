@@ -5,7 +5,7 @@ import sys
 import time
 import requests
 from datetime import date, timedelta
-from db import upsert_metric
+from .db import upsert_metric
 
 
 def get_contributions_for_date(token: str, username: str, target_date: date) -> int:
