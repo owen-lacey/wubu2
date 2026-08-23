@@ -17,13 +17,6 @@ def _dates_to_scrape() -> list[date]:
     return [yesterday - timedelta(days=i) for i in range(3)]
 
 
-@app.function(schedule=modal.Cron("0 6 * * *"), image=image, secrets=[secret])
-def scrape_strava():
-    from scrapers.strava import scrape_date
-    for d in _dates_to_scrape():
-        scrape_date(d)
-
-
 @app.function(schedule=modal.Cron("0 8 * * *"), image=image, secrets=[secret])
 def scrape_lastfm():
     from scrapers.lastfm import scrape_date
