@@ -26,9 +26,8 @@ def scrape_lastfm():
 
 @app.function(schedule=modal.Cron("0 10 * * *"), image=image, secrets=[secret])
 def scrape_github():
-    from scrapers.github_commits import scrape_date
-    for d in _dates_to_scrape():
-        scrape_date(d)
+    from scrapers.github_commits import scrape_recent
+    scrape_recent()
 
 
 @app.function(schedule=modal.Cron("0 12 * * *"), image=image, secrets=[secret])
