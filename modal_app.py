@@ -33,6 +33,5 @@ def scrape_github():
 
 @app.function(schedule=modal.Cron("0 12 * * *"), image=image, secrets=[secret])
 def scrape_bluesky():
-    from scrapers.bluesky import scrape_date
-    for d in _dates_to_scrape():
-        scrape_date(d)
+    from scrapers.bluesky import scrape_dates
+    scrape_dates(_dates_to_scrape())
